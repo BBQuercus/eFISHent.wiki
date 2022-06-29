@@ -36,10 +36,10 @@ The actual probe creating workflow will then not only require the reference geno
 * `--ensembl-id` (& `--organism-name`) - Ensembl ID of gene of interest. Will be downloaded from Entrez. The organism name can also be passed to avoid some wonky organism gene's that have similar names, but isn't required.
 * `--gene-name` & `--organism-name` - Instead of ensembl ID, both gene and organism name can be provided. The sequence will also be downloaded from Entrez.
 
-### Run options for optimization
-There are two ways in which the final set of probe candidates that passed filtering can be assigned/selected:
-* "Greedy" - uses the next best possibility in line starting with the first probe. This has a time complexity of O(n) with n being the number of candidates. Therefore, even with very loosely set parameters and a lot of candidates, this will still be very fast. This is the default option.
-* "Optimal" - uses a mathematical optimization model to yield highest coverage (number of nucleotides bound to a gene). This has a time complexity of O(n**2) meaning the more probes there are the exponentially slower it will get. Despite breaking the problem into chunks, this might be restrictively slow. However, you can set a time limit to stop the optimization process after a given amount of seconds. The resultant probes will be the best ones found so far.
+### Optimization options
+There are two ways in which the final set of probe candidates that passed filtering can be assigned/selected using `--optimization-method`:
+* "greedy" - uses the next best possibility in line starting with the first probe. This has a time complexity of `O(n)` with n being the number of candidates. Therefore, even with very loosely set parameters and a lot of candidates, this will still be very fast. This is the default option.
+* "optimal" - uses a mathematical optimization model to yield highest coverage (number of nucleotides bound to a gene). This has a time complexity of `O(n**2)` meaning the more probes there are the exponentially slower it will get. Despite breaking the problem into chunks, this might be restrictively slow. However, you can set a time limit (`--optimization-time-limit`) to stop the optimization process after a given amount of seconds. The resultant probes will be the best ones found so far.
 
 ### Off-target count table
 To minimize the effect of off-targets, you can employ one of two strategies:
@@ -52,18 +52,60 @@ To minimize the effect of off-targets, you can employ one of two strategies:
 If you don't have your own RNA-seq dataset, you can download available datasets (make sure you're not using raw, but only normalized counts!) at [Gene expression omnibus](https://www-ncbi-nlm-nih-gov.ezproxy.u-pec.fr). Search for `RNA-seq` and the name of your organism/cell line. For example, searching for `drosophila melanogaster` will lead to [this](https://www-ncbi-nlm-nih-gov.ezproxy.u-pec.fr/geo/query/acc.cgi?acc=GSE206632) page where the "GSE206632_DESeq2_Results_RNAseq.csv.gz" file could be provided.
 
 ### General filtering parameters
-There are a bunch of parameters that can be set to adjust filtering steps:
-* `--min-length` & `--max-length` -
-* `--min-tm` & `--max-tm` -
-* `--min-gc` & `--max-gc` -
-* `--formamide-concentration` - 
-* `--na-concentration` - 
-* `--kmer-length` & `--max-kmers` - 
-* `--max-deltag` - 
+There are a bunch of parameters that can be set to adjust filtering steps. For some more information on example distributions of melting temperature, and deltaG read further below.
+* `--min-length`, `--max-length` & `--spacing` - Probe lengths in nucleotides and minimum distances between them.
+* `--min-tm` & `--max-tm` - Minimum and maximum possible melting temperature (will be affected by length, GC content and formamide/na concentration).
+* `--min-gc` & `--max-gc` - GC content in percentage. 
+* `--formamide-concentration` - Percentage of formamide in buffer.
+* `--na-concentration` - Sodium ion concentration in mM.
+* `--kmer-length` & `--max-kmers` - Jellyfish-based short-mer filtering. If candidate probes contain kmers of length `--kmer-length` thare are found more than `--max-kmers` in the reference genome, the candidate will get discarded.
+* `--max-deltag` - Predicted secondary structure.
+
+TODO - add distributions.
+
+### Remaining but important options
+There are a few options not covered so far:
+* `--is-plus-strand` & `--is-endogenous` - Set true/false depending on gene of interest.
+* `--threads` - Wherever multiprocessing is, spawn that many threads. Set this to as many cores as you have available.
+* `--save-intermediates` - Save all intermediary files. Can be used to gauge which filtering steps are set too aggressively.
+* `--verbose` - Set to get some more information on progress.
 
 ### Full example
+An example to create 45 to 50-mers for a gene of interest downloaded from Entrez:
+```bash
+eFISHent\
+    --reference-genome ./hg-38.fa\
+    --gene-name "norad"\
+    --organism-name "homo sapiens"\
+    --is-plus-strand True\
+    --optimization-method optimal\
+    --min-length 45\
+    --max-length 50\
+    --formamide-concentration 45\
+    --threads 8
+```
 
+Another example using a custom sequence:
+```bash
+eFISHent\
+    --reference-genome ./dm6.fa\
+    --sequence-file "./renilla.fasta"\
+    --is-endogenous False\
+    --threads 8
+```
+
+Lastly, an example with off-target weighting:
+```bash
+eFISHent\
+    --reference-genome ./hg-38.fa\
+    --reference-annotation ./hg-38.gtf\
+    --ensembl-id ENSG00000128272\
+    --organism-name "homo sapiens"\
+    --is-plus-strand False\
+    --max-off-targets 5\
+    --encode-count-table ./count_table.tsv\
+    --max-expression-percentage 20\
+    --threads 8
+```
 
 ## FAQ
-
-## 

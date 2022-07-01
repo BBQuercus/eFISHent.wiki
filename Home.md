@@ -1,5 +1,13 @@
 Welcome to the eFISHent wiki!
 
+## Contents
+- [Installation](#installation)
+- [Getting genomes, annotations, count tables](#getting-genomes-annotations-count-tables)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Full examples](#full-examples)
+- [FAQ](#faq)
+
 ## Installation
 
 eFISHent can easily be installed using the bioconda-distributed package. To install conda/anaconda you can follow the installation procedure [here](https://www.anaconda.com/products/distribution). Then, in a new/custom environment ([described here](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html)) install eFISHent using:
@@ -20,10 +28,24 @@ cd eFISHent/
 pip install -e .
 ```
 
+## Getting genomes, annotations, count tables
+For some of the steps described below, you'll need to provide a few key resources unique to your model organism/cell line:
+* Genome sequence and annotations
+    * Go to the [UCSC genome browser](https://hgdownload.soe.ucsc.edu/downloads.html)
+    * Find your organism, typically select the `Genome sequence files and select annotations` option
+    * For the actual genome, download the file ending in `.fa.gz` (which will have to be unzipped e.g. using `gunzip`)
+    * For the annotation, it's typically in the `genes/` directory ending in `.gtf.gz` (will also have to be unzipped)
+* Count table
+    * Go to the [GEO dataset search](https://www.ncbi.nlm.nih.gov/gds/)
+    * Search for your organism/cell line followed by `RNA-seq`
+    * Select a sample that you think will represent your data the best (make sure it's RNA-seq - sometimes the search isn't the best...)
+    * Scroll down and, if available, under `Supplementary file` select any files ending in `/FPKM/TPM/RPKMs.txt.gz` or similar. Do not! download raw counts
+
+
 ## Usage
 
 ### Index building
-While there is only one main workflow, the slightly more time intensive index creation step can be run ahead of time. Indexes are unique to each reference genome and can be created using:
+While there is only one main workflow, the slightly more time-intensive index creation step can be run ahead of time. Indexes are unique to each reference genome and can be created using:
 ```bash
 eFISHent\
     --reference-genome <path to genome fasta file>\
@@ -31,9 +53,9 @@ eFISHent\
 ```
 
 ### Passing gene sequence
-The actual probe creating workflow will then not only require the reference genome but also the sequence against which probes should be designed. Probes can be passed in one of three ways:
+The actual probe-creating workflow will then not only require the reference genome but also the sequence against which probes should be designed. Probes can be passed in one of three ways:
 * `--sequence-file` - Path to a fasta file containing the gene sequence
-* `--ensembl-id` (& `--organism-name`) - Ensembl ID of gene of interest. Will be downloaded from Entrez. The organism name can also be passed to avoid some wonky organism gene's that have similar names, but isn't required.
+* `--ensembl-id` (& `--organism-name`) - Ensembl ID of gene of interest. Will be downloaded from Entrez. The organism name can also be passed to avoid some wonky organism genes that have similar names but isn't required.
 * `--gene-name` & `--organism-name` - Instead of ensembl ID, both gene and organism name can be provided. The sequence will also be downloaded from Entrez.
 
 ### Optimization options
@@ -58,7 +80,7 @@ There are a bunch of parameters that can be set to adjust filtering steps. For s
 * `--min-gc` & `--max-gc` - GC content in percentage. 
 * `--formamide-concentration` - Percentage of formamide in buffer.
 * `--na-concentration` - Sodium ion concentration in mM.
-* `--kmer-length` & `--max-kmers` - Jellyfish-based short-mer filtering. If candidate probes contain kmers of length `--kmer-length` thare are found more than `--max-kmers` in the reference genome, the candidate will get discarded.
+* `--kmer-length` & `--max-kmers` - Jellyfish-based short-mer filtering. If candidate probes contain kmers of length `--kmer-length` than are found more than `--max-kmers` in the reference genome, the candidate will get discarded.
 * `--max-deltag` - Predicted secondary structure.
 
 TODO - add distributions.
@@ -70,7 +92,7 @@ There are a few options not covered so far:
 * `--save-intermediates` - Save all intermediary files. Can be used to gauge which filtering steps are set too aggressively.
 * `--verbose` - Set to get some more information on progress.
 
-### Full example
+## Full examples
 An example to create 45 to 50-mers for a gene of interest downloaded from Entrez:
 ```bash
 eFISHent\

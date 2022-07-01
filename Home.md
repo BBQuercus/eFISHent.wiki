@@ -18,7 +18,10 @@ conda install -c bioconda efishent
 **Alternatively**, to get the nightly build you can directly install eFISHent from this repository. Only do this in case the latest bioconda release isn't yet up to date.
 ```bash
 # Install other conda based dependencies
-conda install -c bioconda bowtie jellyfish blast entrez-direct
+conda install -c bioconda bowtie blast jellyfish entrez-direct
+
+# ONLY on linux!
+conda install -c bioconda rnastructure
 
 # Clone the repository
 git clone https://github.com/BBQuercus/eFISHent.git
@@ -40,6 +43,7 @@ For some of the steps described below, you'll need to provide a few key resource
     * Search for your organism/cell line followed by `RNA-seq`
     * Select a sample that you think will represent your data the best (make sure it's RNA-seq - sometimes the search isn't the best...)
     * Scroll down and, if available, under `Supplementary file` select any files ending in `/FPKM/TPM/RPKMs.txt.gz` or similar. Do not! download raw counts
+    * Alternatively you can also visit the [expression atlas](https://www.ebi.ac.uk/gxa/home) - count tables there might need some minor editing beforehand though to ensure the required format of ensembl ID, count values in columns 1 and 2 respectively
 
 
 ## Usage

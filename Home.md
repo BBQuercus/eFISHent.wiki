@@ -86,6 +86,7 @@ There are a bunch of parameters that can be set to adjust filtering steps. For s
 * `--na-concentration` - Sodium ion concentration in mM.
 * `--kmer-length` & `--max-kmers` - Jellyfish-based short-mer filtering. If candidate probes contain kmers of length `--kmer-length` than are found more than `--max-kmers` in the reference genome, the candidate will get discarded.
 * `--max-deltag` - Predicted secondary structure.
+* `--sequence-similarity` - Will remove probes that might potentially bind to each other (set the similarity to the highest allowed binding percentage). Will reduce the number of probes because (due to otherwise exceptionally high runtimes) has to be run after optimization.
 
 TODO - add distributions.
 

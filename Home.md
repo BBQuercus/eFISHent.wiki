@@ -5,6 +5,7 @@ Welcome to the eFISHent wiki!
 - [Getting genomes, annotations, count tables](#getting-genomes-annotations-count-tables)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Output](#output)
 - [Full examples](#full-examples)
 - [FAQ](#faq)
 
@@ -96,6 +97,16 @@ There are a few options not covered so far:
 * `--threads` - Wherever multiprocessing is, spawn that many threads. Set this to as many cores as you have available.
 * `--save-intermediates` - Save all intermediary files. Can be used to gauge which filtering steps are set too aggressively.
 * `--verbose` - Set to get some more information on progress.
+
+
+## Output
+By default eFISHent will output three unique files:
+* `GENE_HASH.fasta` - all probes in fasta format for subsequent usage.
+* `GENE_HASH.csv` - a table containing all probes as well as basic parameters (such as melting temperature).
+* `GENE_HASH.txt` - a configuration file to check which parameters were used during the run as well as the command to start it.
+
+`GENE` is a reinterpreted gene name dependent on the options passed but should be immediately clear as to where it's from. The `HASH` is a unique set of characters that identifies the parameters passed for the run. This way, if and only if the same parameters are passed again eFISHent doesn't have to rerun anything. All intermediary files during the run will be saved in the same format but will get deleted at the end unless `--save-intermediates` is set to true.
+
 
 ## Full examples
 An example to create 45 to 50-mers for a gene of interest downloaded from Entrez:

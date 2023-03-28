@@ -3,7 +3,7 @@ Welcome to the eFISHent wiki!
 ## Contents
 - [Installation](#installation)
 - [Getting genomes, annotations, count tables](#getting-genomes-annotations-count-tables)
-- [Installation](#installation)
+- [Workflow](#workflow)
 - [Usage](#usage)
 - [Output](#output)
 - [Full examples](#full-examples)
@@ -46,6 +46,18 @@ For some of the steps described below, you'll need to provide a few key resource
     * Scroll down and, if available, under `Supplementary file` select any files ending in `/FPKM/TPM/RPKMs.txt.gz` or similar. Do not! download raw counts
     * Alternatively you can also visit the [expression atlas](https://www.ebi.ac.uk/gxa/home) - count tables there might need some minor editing beforehand though to ensure the required format of ensembl ID, count values in columns 1 and 2 respectively
 
+## Workflow
+eFISHent works by iteratively selecting probes passing various filtering steps as outlined below:
+* A list of all candidate probes is generated from an input FASTA file containing the gene sequence. This sequence file can be passed manually or downloaded automatically from NCBI when providing a gene and species name -> [options](#passing-gene-sequence)
+* The first round of filtering removes any probes not passing basic sequence-specific criteria including melting temperature as given formamide and salt concentrations, GC content, and G-quadruplets -> [options](#general-filtering-parameters)
+* Probes are aligned to the reference genome using bowtie and candidates with off-targets are removed. In case of shorter genes or if off-targets are unavoidable, off-targets can be weighted using an encode count table to remove highly expressed genes -> [options](#off-target-count-table)
+* The targets are divided into short k-mers and discarded if they appear above a determined threshold in the reference genome using Jellyfish -> [options](#general-filtering-parameters)
+* The secondary structure of each candidate is predicted using a nearest neighbor thermodynamic model and filtered if the free energy is too high which could result in motifs hindering hybridization -> [options](#general-filtering-parameters)
+* This gives the set of all viable candidates which are still overlapping. The final step is to use mathematical or greedy optimization to maximize probe non-overlapping coverage across the gene sequence -> [options](#optimization-options)
+
+<p align="center">
+  <img src="https://github.com/BBQuercus/eFISHent/raw/main/workflow.png" width="500" />
+</p>
 
 ## Usage
 
@@ -109,6 +121,13 @@ By default eFISHent will output three unique files:
 
 
 ## Full examples
+First, the indexes for the respective genome have to be built:
+```bash
+eFISHent\
+    --reference-genome ./hg-38.fa\
+    --build-indices True
+```
+
 An example to create 45 to 50-mers for a gene of interest downloaded from Entrez:
 ```bash
 eFISHent\

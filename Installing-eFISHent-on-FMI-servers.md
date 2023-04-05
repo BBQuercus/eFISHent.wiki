@@ -22,6 +22,17 @@
     * Initialize Miniconda (`yes`)
 1. You should now have a conda environment indicator in the terminal (`base`)
 1. Follow the normal [installation instructions for eFISHent](https://github.com/BBQuercus/eFISHent/wiki#installation)
+    ```bash
+    # Create an environment and install all dependencies (e.g. python)
+    conda env create bbquercus/efishent  
+
+    # Activate environment
+    conda activate efishent
+
+    # Install efishent via pypi
+    pip install efishent
+    ```
+    * Activate the environment (`conda activate efishent`) every time you log on, ensuring the environment indicator says (`efishent`)
 1. Both xenon7 and xenon8 have 96 cores that **could** be used in the `--threads` argument
     * Please do not use all cores (max. 48) or use nice (prefix the eFISHent command with `nice -n19`) to promote fair usage
     * Check resource usage with `htop`

@@ -21,7 +21,7 @@
     * Change installation location to `/tungstenfs/scratch/gchao/USERNAME/miniconda`
     * Initialize Miniconda (`yes`)
 1. You should now have a conda environment indicator in the terminal (`base`)
-1. Follow the normal installation instructions for eFISHent
+1. Follow the normal [installation instructions for eFISHent](https://github.com/BBQuercus/eFISHent/wiki#installation)
 1. Both xenon7 and xenon8 have 96 cores that **could** be used in the `--threads` argument
     * Please do not use all cores (max. 48) or use nice (prefix the eFISHent command with `nice -n19`) to promote fair usage
     * Check resource usage with `htop`

@@ -15,6 +15,7 @@ eFISHent can easily be installed using the bioconda-distributed package. To inst
 ```bash
 conda install -c bioconda efishent
 ```
+FMI internal users can follow the server specific installation instructions [here](https://github.com/BBQuercus/eFISHent/wiki/Installing-eFISHent-on-FMI-servers).
 
 **Alternatively**, to get the nightly build you can directly install eFISHent from this repository. Only do this in case the latest bioconda release isn't yet up to date.
 ```bash

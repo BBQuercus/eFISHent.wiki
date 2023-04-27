@@ -21,6 +21,10 @@
     * Change installation location to `/tungstenfs/scratch/gchao/USERNAME/miniconda`
     * Initialize Miniconda (`yes`)
 1. You should now have a conda environment indicator in the terminal (`base`)
+1. For first time installations, get anaconda-client by running
+    ```bash
+    conda install anaconda-client -n base
+    ```
 1. Follow the normal [installation instructions for eFISHent](https://github.com/BBQuercus/eFISHent/wiki#installation)
     ```bash
     # Create an environment and install all dependencies (e.g. python)
@@ -33,6 +37,10 @@
     pip install efishent
     ```
     * Activate the environment (`conda activate efishent`) every time you log on, ensuring the environment indicator says (`efishent`)
+1. Every time eFISHent gets an update, you don't need to reinstall everything but simply get the latest eFISHent version from PyPI
+    ```bash
+    pip install --upgrade efishent
+    ```
 1. Both xenon7 and xenon8 have 96 cores that **could** be used in the `--threads` argument
     * Please do not use all cores (max. 48) and/or use nice (prefix the eFISHent command with `nice -n19`) to promote fair usage
     * Check resource usage with `htop`
